@@ -13,5 +13,3 @@ __pycache__/
 
 # Mac OS system files (optional)
 .DS_Store
-
-.env
