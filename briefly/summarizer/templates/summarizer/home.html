@@ -1,20 +1,21 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Briefly - AI News Summarizer</title>
-</head>
-<body>
-    <h1>Briefly</h1>
-    <p>Paste text or enter a URL to get a summary:</p>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Summarize</button>
-    </form>
+{% extends "summarizer/base.html" %}
+{% load crispy_forms_tags %}
 
-    {% if summary %}
-        <h2>Summary:</h2>
-        <p>{{ summary }}</p>
-    {% endif %}
-</body>
-</html>
+{% block content %}
+<h1 class="mb-3">Text Summarizer</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button type="submit" class="btn btn-primary mt-2">Summarize</button>
+</form>
+
+{% if summary %}
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Summary</h5>
+        <p class="card-text">{{ summary }}</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

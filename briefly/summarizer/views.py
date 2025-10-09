@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from .forms import ArticleForm
 from .utils import get_summary
+from .models import ArticleSummary
 import requests
 from bs4 import BeautifulSoup
 
@@ -13,13 +14,18 @@ def home(request):
             url = form.cleaned_data['url']
 
             if url and not text:
-                res = requests.get(url)
-                soup = BeautifulSoup(res.text, 'html.parser')
-                paragraphs = soup.find_all('p')
-                text = ' '.join(p.get_text() for p in paragraphs)
+                try:
+                    res = requests.get(url)
+                    soup = BeautifulSoup(res.text, 'html.parser')
+                    paragraphs = soup.find_all('p')
+                    text = ' '.join(p.get_text() for p in paragraphs)
+                except Exception as e:
+                    text = ""
+                    summary = f"Error fetching URL: {str(e)}"
 
             if text:
                 summary = get_summary(text)
+                ArticleSummary.objects.create(url=url, text=text, summary=summary)
     else:
         form = ArticleForm()
 

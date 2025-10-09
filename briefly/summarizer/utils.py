@@ -2,14 +2,13 @@ import os
 from dotenv import load_dotenv
 import openai
 
-# Load environment variables from .env
+# Load environment variables
 load_dotenv()
 
 api_key = os.getenv("OPENAI_API_KEY")
 if not api_key:
     raise ValueError("OpenAI API key not found. Please add it to the .env file.")
 
-# Initialize OpenAI client
 client = openai.OpenAI(api_key=api_key)
 
 def get_summary(text: str, max_tokens: int = 300) -> str:
@@ -18,7 +17,7 @@ def get_summary(text: str, max_tokens: int = 300) -> str:
     """
     try:
         response = client.chat.completions.create(
-            model="gpt-3.5-turbo",  # safe default model
+            model="gpt-3.5-turbo",
             messages=[{"role": "user", "content": f"Summarize this article:\n{text}"}],
             max_tokens=max_tokens
         )
