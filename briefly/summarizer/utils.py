@@ -1,15 +1,23 @@
+import os
+from dotenv import load_dotenv
 import openai
 
-# Replace with your OpenAI API key
-openai.api_key = "YOUR_OPENAI_API_KEY"
+# Load environment variables from .env file
+load_dotenv()
+
+api_key = os.getenv("OPENAI_API_KEY")
+if not api_key:
+    raise ValueError("OpenAI API key not found. Please add it to the .env file.")
+
+client = openai.OpenAI(api_key=api_key)
 
 def get_summary(text: str, max_tokens: int = 300) -> str:
-    """
-    Takes article text and returns a summarized version using OpenAI GPT.
-    """
-    response = openai.ChatCompletion.create(
-        model="gpt-4",
-        messages=[{"role": "user", "content": f"Summarize this article:\n{text}"}],
-        max_tokens=max_tokens
-    )
-    return response.choices[0].message.content
+    try:
+        response = client.chat.completions.create(
+            model="gpt-4",
+            messages=[{"role": "user", "content": f"Summarize this article:\n{text}"}],
+            max_tokens=max_tokens
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        return f"Error generating summary: {str(e)}"

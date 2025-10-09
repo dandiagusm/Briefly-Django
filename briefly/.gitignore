@@ -1,0 +1,17 @@
+# Ignore environment file
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Django migration files (optional)
+*.sqlite3
+
+# VSCode settings (optional)
+.vscode/
+
+# Mac OS system files (optional)
+.DS_Store
+
+.env
