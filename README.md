@@ -1,2 +1,2 @@
 # Briefly
-Briefly is an application that allows users to quickly summarize news articles, blogs, or any long text.
+Briefly is an AI-powered web application that allows users to quickly summarize news articles, blogs, or any long text. Users can either paste the article text directly or provide a URL, and the AI instantly generates a concise, easy-to-read summary. Designed for efficiency, Briefly helps users save time, stay informed, and focus on the most important information without wading through lengthy content.
