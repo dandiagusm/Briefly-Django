@@ -13,7 +13,6 @@ def home(request):
             url = form.cleaned_data['url']
 
             if url and not text:
-                # Fetch article text from URL
                 res = requests.get(url)
                 soup = BeautifulSoup(res.text, 'html.parser')
                 paragraphs = soup.find_all('p')
